@@ -7,8 +7,7 @@
 <style>
 :root{
   --bg:#ffffff; --fg:#111827; --sub:#6b7280; --line:#e5e7eb; --soft:#f8fafc;
-  --primary:#2563eb; --ok:#15803d; --warn:#b45309; --radius:8px;
-  --side:320px;
+  --primary:#2563eb; --ok:#15803d; --bad:#dc2626; --warn:#b45309; --radius:8px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;height:100%}
@@ -16,73 +15,53 @@ body{
   background:var(--bg); color:var(--fg);
   font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif;
   font-size:15px; line-height:1.45; -webkit-text-size-adjust:100%;
-  display:flex; flex-direction:column;
-  height:100vh; height:100dvh;
-  overflow:hidden; overscroll-behavior:none; touch-action:manipulation;
+  height:100dvh; display:flex; flex-direction:column; overflow:hidden;
+  overscroll-behavior:none; touch-action:manipulation;
 }
-
-/* ── 헤더 ───────────────────────────────────────────── */
-header{flex:0 0 auto;padding:8px 14px 7px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-header h1{font-size:17.5px;margin:0;letter-spacing:-0.2px}
-header .prog{margin-left:auto;font-size:13.5px;color:var(--sub)}
+header{flex:0 0 auto;padding:8px 14px 6px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+header h1{font-size:17px;margin:0;letter-spacing:-0.2px}
+header .prog{margin-left:auto;font-size:13px;color:var(--sub)}
 header .prog b{color:var(--primary);font-size:16px}
-
-/* ── 탭 (터치 타깃 확대) ────────────────────────────── */
-nav{flex:0 0 auto;display:flex;gap:6px;padding:7px 12px;border-bottom:1px solid var(--line);
-    overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-nav::-webkit-scrollbar{display:none}
+nav{flex:0 0 auto;display:flex;gap:6px;padding:7px 14px;border-bottom:1px solid var(--line);overflow-x:auto;-webkit-overflow-scrolling:touch}
 nav button{
   flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:6px;
-  min-height:42px;padding:8px 13px;font-size:14.5px;color:#374151;font-family:inherit;cursor:pointer;
-  white-space:nowrap;display:flex;align-items:center
+  padding:8px 14px;min-height:42px;font-size:14.5px;color:#374151;font-family:inherit;cursor:pointer;white-space:nowrap
 }
 nav button .n{display:inline-block;min-width:16px;color:var(--sub);font-size:12px;margin-right:4px}
 nav button[aria-selected="true"]{border-color:var(--primary);color:var(--primary);background:#f5f8ff;font-weight:600}
 nav button .cnt{margin-left:6px;font-size:12px;color:var(--sub)}
-
-/* ── 본문: 화면 높이에 딱 맞춤(페이지 스크롤 없음) ─── */
-main{flex:1 1 auto;min-height:0;padding:10px 12px;overflow:hidden}
-.panel{display:none}
-.panel.on{display:grid;grid-template-columns:minmax(0,1fr) var(--side);gap:12px;align-items:stretch;height:100%}
-.card{border:1px solid var(--line);border-radius:var(--radius);background:#fff}
-
-.sim{padding:8px;display:flex;flex-direction:column;min-height:0}
-.wrap{position:relative;flex:1 1 auto;min-height:170px;width:100%;
-      border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+main{flex:1 1 auto;min-height:0;padding:10px 14px 12px;overflow:hidden}
+.panel{display:none;height:100%;min-height:0;grid-template-columns:minmax(0,1fr) 320px;gap:12px;align-items:stretch}
+.panel.on{display:grid}
+.card{border:1px solid var(--line);border-radius:var(--radius);background:#fff;min-height:0}
+.sim{padding:10px;display:flex;flex-direction:column;min-height:0}
+.wrap{position:relative;flex:1 1 auto;min-height:160px;width:100%;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
 canvas{display:block;width:100%;height:100%;touch-action:none}
-
 .freeze{
   position:absolute;inset:0;display:none;align-items:center;justify-content:center;
   background:rgba(255,255,255,.82);text-align:center;padding:16px
 }
 .freeze.on{display:flex}
-.freeze .box{border:1px solid var(--primary);background:#fff;border-radius:var(--radius);padding:14px 16px;max-width:340px}
+.freeze .box{border:1px solid var(--primary);background:#fff;border-radius:var(--radius);padding:14px 16px;max-width:330px}
 .freeze .t1{font-size:15px;font-weight:700;color:var(--primary);margin-bottom:4px}
 .freeze .t2{font-size:13px;color:#374151;line-height:1.45}
-
-/* ── 조작 도구 (손가락 조작 크기) ───────────────────── */
-.tools{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:9px}
+.tools{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
 .tools .grp{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#374151}
-.tools input[type=range]{width:165px;height:34px;accent-color:var(--primary)}
+.tools input[type=range]{width:170px;height:34px;accent-color:var(--primary)}
 .tools button{
-  background:#fff;border:1px solid var(--line);border-radius:6px;min-height:40px;padding:8px 13px;
+  background:#fff;border:1px solid var(--line);border-radius:6px;padding:0 14px;min-height:38px;
   font-size:13.5px;color:#374151;font-family:inherit;cursor:pointer
 }
 .tools button[aria-pressed="true"]{border-color:var(--primary);color:var(--primary);background:#f5f8ff}
 .tools button:disabled,.tools input:disabled{opacity:.45}
-.hint{flex:0 0 auto;margin-top:7px;font-size:12.5px;color:var(--sub)}
-.status{flex:0 0 auto;margin-top:7px;border-top:1px solid var(--line);padding-top:7px;font-size:13.5px;color:#374151}
+.hint{flex:0 0 auto;margin-top:6px;font-size:12.5px;color:var(--sub)}
+.status{flex:0 0 auto;margin-top:6px;border-top:1px solid var(--line);padding-top:6px;font-size:13.5px;color:#374151}
 .status b{color:var(--fg)}
 .status .val{color:var(--primary);font-weight:700}
-
-/* ── 체크리스트: 사이드 내부에서만 스크롤 ───────────── */
-aside{padding:11px 12px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
-aside h2{flex:0 0 auto;font-size:14.5px;margin:0 0 2px;letter-spacing:-0.2px}
-aside .cap{flex:0 0 auto;font-size:12.5px;color:var(--sub);margin-bottom:9px}
-ul.check{
-  list-style:none;margin:0;padding:0 2px 0 0;display:flex;flex-direction:column;gap:8px;
-  flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain
-}
+aside{padding:10px;display:flex;flex-direction:column;min-height:0}
+aside h2{font-size:14px;margin:0 0 2px;letter-spacing:-0.2px}
+aside .cap{font-size:12.5px;color:var(--sub);margin-bottom:8px}
+ul.check{list-style:none;margin:0;padding:0 2px 2px 0;display:flex;flex-direction:column;gap:8px;flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain}
 ul.check li{border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:#fff}
 li .row{display:flex;gap:10px;align-items:flex-start}
 li .mark{
@@ -102,150 +81,99 @@ li.pend{border-color:var(--primary);background:#f5f8ff;cursor:pointer}
 li.pend .mark{background:var(--primary);border-color:var(--primary);color:#fff}
 li.pend .name{color:var(--primary);letter-spacing:-0.2px}
 li .go{
-  display:none;margin-top:9px;width:100%;background:var(--primary);color:#fff;border:0;
+  display:none;margin-top:8px;width:100%;background:var(--primary);color:#fff;border:0;
   border-radius:6px;padding:12px 10px;font-size:14px;font-family:inherit;font-weight:600;cursor:pointer
 }
 li.pend .go{display:block}
 li .plus{display:inline-block;font-size:11px;color:var(--warn);border:1px solid #fde68a;background:#fffbeb;border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:1px}
-aside .foot{flex:0 0 auto;margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+aside .foot{flex:0 0 auto;margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 aside .foot span{font-size:12.5px;color:var(--sub)}
-aside .foot button{background:#fff;border:1px solid var(--line);border-radius:6px;min-height:38px;padding:8px 12px;font-size:12.5px;color:#6b7280;font-family:inherit;cursor:pointer}
-.done{flex:0 0 auto;border:1px solid #bbf7d0;background:#f0fdf4;color:var(--ok);border-radius:6px;padding:8px 10px;font-size:13px;margin-top:9px;display:none}
+aside .foot button{background:#fff;border:1px solid var(--line);border-radius:6px;padding:0 12px;min-height:36px;font-size:12.5px;color:#6b7280;font-family:inherit;cursor:pointer}
+.done{flex:0 0 auto;border:1px solid #bbf7d0;background:#f0fdf4;color:var(--ok);border-radius:6px;padding:8px 10px;font-size:13px;margin-top:8px;display:none}
 .done.on{display:block}
 
-/* ══ 갤럭시탭 S6 Lite 가로 모드 (약 1000x600 CSS px) ══
-   화면이 낮으므로 여백/글자를 압축해 캔버스 높이를 확보 */
-@media (min-width:900px) and (max-height:700px){
-  header{padding:6px 14px 5px}
-  header h1{font-size:16.5px}
-  nav{padding:6px 12px}
-  nav button{min-height:38px;padding:7px 11px;font-size:14px}
-  main{padding:8px 10px}
-  .panel.on{gap:10px}
-  .sim{padding:7px}
-  .tools{margin-top:7px;gap:7px}
-  .tools button{min-height:36px;padding:7px 11px}
-  .tools input[type=range]{width:150px;height:30px}
-  .hint{margin-top:5px;font-size:12px}
-  .status{margin-top:5px;padding-top:5px;font-size:13px}
-  aside{padding:9px 10px}
-  aside .cap{margin-bottom:7px}
-  ul.check{gap:6px}
-  ul.check li{padding:8px 10px}
-  .done{margin-top:7px;padding:7px 9px}
-  aside .foot{margin-top:8px}
-}
-/* 폭이 넉넉한 가로 모드에서는 사이드바를 조금 넓게 */
-@media (min-width:1100px){ :root{--side:340px} }
-
-/* ══ 세로 모드 / 좁은 화면 (약 600x1000 CSS px) ══
-   1단 배치 + 본문 스크롤, 캔버스는 화면 높이에 비례 */
-@media (max-width:899px){
-  main{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 12px 26px}
-  .panel.on{grid-template-columns:minmax(0,1fr);height:auto;align-items:start;gap:12px}
-  .sim{height:auto}
-  .wrap{flex:0 0 auto;height:44vh;height:44dvh;min-height:280px;max-height:520px}
-  aside{overflow:visible;max-height:none;display:block}
-  ul.check{overflow:visible;max-height:none;display:flex}
-  header h1{font-size:17px}
-  .tools input[type=range]{width:100%;min-width:150px}
-  .tools .grp{flex:1 1 220px}
-}
-/* 아주 좁은 폭(분할 화면 등) */
-@media (max-width:520px){
-  .wrap{height:40vh;height:40dvh;min-height:240px}
-  nav button{padding:8px 10px;font-size:13.5px}
-}
-
-/* ══ 활동 6 : 연습문제 ══════════════════════════════ */
-.quiz-main{padding:10px;display:flex;flex-direction:column;min-height:0}
-.qhead{flex:0 0 auto;display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.qhead .qnum{font-size:13px;color:var(--sub);font-weight:600}
-.qhead .qcat{font-size:12px;border:1px solid var(--line);background:var(--soft);color:#374151;border-radius:4px;padding:3px 8px}
-.qhead .qbar{margin-left:auto;flex:0 1 180px;height:6px;background:#f1f5f9;border-radius:3px;overflow:hidden}
-.qhead .qbar i{display:block;height:100%;background:var(--primary);width:0}
-.qbody{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-right:2px}
-.qtext{font-size:16px;font-weight:600;line-height:1.5;margin-bottom:10px}
-.qfig{height:210px;border:1px solid var(--line);border-radius:6px;margin-bottom:10px;background:#fff}
-.qfig canvas{display:block;width:100%;height:100%;touch-action:none}
-.qfig.off{display:none}
-.qtip{font-size:12.5px;color:var(--sub);margin:-4px 0 10px}
+/* ---------- 연습문제 ---------- */
+.quiz{padding:10px;display:flex;flex-direction:column;min-height:0}
+.qhead{flex:0 0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qhead .qno{font-size:14px;font-weight:700}
+.badge{font-size:11.5px;border:1px solid var(--line);background:var(--soft);color:#475569;border-radius:4px;padding:2px 7px}
+.badge.tp{border-color:#dbeafe;background:#f5f8ff;color:var(--primary)}
+.bar{flex:1 1 120px;height:6px;background:#eef2f7;border-radius:3px;overflow:hidden;min-width:100px}
+.bar i{display:block;height:100%;background:var(--primary);width:0}
+.qbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 2px 2px 0}
+.qtext{font-size:15.5px;line-height:1.55;margin-bottom:8px}
+.qtext b{color:var(--primary)}
+.qfig{position:relative;height:168px;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:8px;background:#fff}
 .opts{display:flex;flex-direction:column;gap:8px}
-.opts.ox{flex-direction:row}
-.opts.ox .opt{flex:1 1 0;justify-content:center}
-.opt{display:flex;gap:10px;align-items:center;width:100%;border:1px solid var(--line);border-radius:6px;
-     background:#fff;min-height:48px;padding:10px 12px;font-size:14.5px;font-family:inherit;color:#374151;
-     text-align:left;cursor:pointer;line-height:1.4}
-.opt .lb{flex:0 0 24px;height:24px;border-radius:4px;border:1px solid var(--line);background:var(--soft);
-         color:var(--sub);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.opt .tx{flex:1 1 auto;min-width:0}
+.opt{
+  display:flex;align-items:center;gap:10px;width:100%;min-height:48px;text-align:left;
+  background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 12px;
+  font-size:14.5px;font-family:inherit;color:#374151;cursor:pointer;line-height:1.4
+}
+.opt .lt{flex:0 0 22px;font-weight:700;color:var(--sub)}
 .opt.sel{border-color:var(--primary);background:#f5f8ff;color:var(--primary);font-weight:600}
-.opt.sel .lb{background:var(--primary);border-color:var(--primary);color:#fff}
-.opt.right{border-color:#86efac;background:#f0fdf4;color:var(--ok);font-weight:600}
-.opt.right .lb{background:var(--ok);border-color:var(--ok);color:#fff}
-.opt.wrong{border-color:#fca5a5;background:#fef2f2;color:#b91c1c}
-.opt.wrong .lb{background:#b91c1c;border-color:#b91c1c;color:#fff}
-.opt:disabled{cursor:default;opacity:1}
-.sol{margin-top:10px;border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--soft);display:none}
-.sol.on{display:block}
-.sol .r{font-size:14px;font-weight:700;margin-bottom:4px}
-.sol.ok .r{color:var(--ok)}
-.sol.no .r{color:#b91c1c}
-.sol .w{font-size:13px;color:#374151;line-height:1.55}
-.sol .w b{color:var(--fg)}
-.sol .link{margin-top:9px;background:#fff;border:1px solid var(--line);border-radius:6px;min-height:38px;
-           padding:8px 12px;font-size:12.5px;color:var(--primary);font-family:inherit;cursor:pointer}
-.qfoot{flex:0 0 auto;display:flex;gap:8px;align-items:center;margin-top:10px;border-top:1px solid var(--line);padding-top:9px}
-.qfoot button{border:1px solid var(--line);background:#fff;border-radius:6px;min-height:44px;padding:10px 14px;
-              font-size:14px;font-family:inherit;color:#374151;cursor:pointer}
-.qfoot button.pri{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600;flex:1 1 auto}
+.opt.sel .lt{color:var(--primary)}
+.opt.ok{border-color:#86efac;background:#f0fdf4;color:var(--ok);font-weight:600}
+.opt.ok .lt{color:var(--ok)}
+.opt.no{border-color:#fca5a5;background:#fef2f2;color:var(--bad);font-weight:600}
+.opt.no .lt{color:var(--bad)}
+.exp{display:none;margin-top:10px;border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--soft)}
+.exp .eh{font-size:14px;font-weight:700;margin-bottom:4px}
+.exp .eh.ok{color:var(--ok)}
+.exp .eh.no{color:var(--bad)}
+.exp .eb{font-size:13.5px;color:#374151;line-height:1.55}
+.exp .goact{margin-top:8px;background:#fff;border:1px solid var(--primary);color:var(--primary);border-radius:6px;padding:0 12px;min-height:38px;font-size:13.5px;font-family:inherit;font-weight:600;cursor:pointer}
+.qfoot{flex:0 0 auto;display:flex;gap:8px;margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+.qfoot button{
+  flex:1 1 0;min-height:44px;border-radius:6px;border:1px solid var(--line);background:#fff;
+  font-size:14px;font-family:inherit;color:#374151;cursor:pointer
+}
+.qfoot button.main{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600}
 .qfoot button:disabled{opacity:.4}
-.qside .scbox{flex:0 0 auto;display:flex;justify-content:space-between;align-items:baseline;
-              border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin-bottom:9px;background:var(--soft)}
-.qside .scbox span{font-size:12.5px;color:var(--sub)}
-.qside .scbox b{font-size:16px;color:var(--primary)}
-.qgrid{flex:1 1 auto;min-height:0;overflow-y:auto;align-content:start;
-       display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.qgrid button{min-height:38px;border:1px solid var(--line);background:#fff;border-radius:6px;
-              font-size:13px;font-family:inherit;color:#6b7280;cursor:pointer}
-.qgrid button.ok{border-color:#86efac;background:#f0fdf4;color:var(--ok);font-weight:700}
-.qgrid button.no{border-color:#fca5a5;background:#fef2f2;color:#b91c1c;font-weight:700}
-.qgrid button.cur{outline:2px solid var(--primary);outline-offset:-2px;color:var(--primary);font-weight:700}
-.qres{padding:2px}
-.qres .big{font-size:30px;font-weight:700;color:var(--primary);letter-spacing:-0.5px}
-.qres .big small{font-size:15px;color:var(--sub);font-weight:600;margin-left:4px}
-.qres .line{font-size:13.5px;color:#374151;margin-top:6px}
-.qres table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13.5px}
-.qres th,.qres td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
-.qres th{color:var(--sub);font-weight:600;font-size:12.5px}
-.qres td.n{text-align:right;font-variant-numeric:tabular-nums}
-.qres .wrongs{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
-.qres .wrongs button{border:1px solid #fca5a5;background:#fef2f2;color:#b91c1c;border-radius:6px;
-                     min-height:38px;padding:8px 12px;font-size:13px;font-family:inherit;cursor:pointer}
-.qres .allok{margin-top:12px;border:1px solid #bbf7d0;background:#f0fdf4;color:var(--ok);
-             border-radius:6px;padding:9px 11px;font-size:13.5px}
+.result{display:none}
+.result h3{font-size:16px;margin:4px 0 10px}
+.result table{border-collapse:collapse;width:100%;font-size:13.5px}
+.result th,.result td{border:1px solid var(--line);padding:7px 9px;text-align:left}
+.result th{background:var(--soft);color:#475569;font-weight:600}
+.result td.num{text-align:right}
+.result .big{font-size:30px;font-weight:700;color:var(--primary);line-height:1.2}
+.result .wrong{margin-top:10px;font-size:13.5px;color:#374151}
+.qside{padding:10px;display:flex;flex-direction:column;min-height:0}
+.score{border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:13px;color:var(--sub);margin-bottom:8px}
+.score b{font-size:22px;color:var(--primary);font-weight:700}
+.pad{flex:0 0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;overflow-y:auto;min-height:0}
+.pad button{
+  min-height:38px;border:1px solid var(--line);border-radius:6px;background:#fff;
+  font-size:13.5px;font-family:inherit;color:#6b7280;cursor:pointer
+}
+.pad button.ok{border-color:#86efac;background:#f0fdf4;color:var(--ok);font-weight:700}
+.pad button.no{border-color:#fca5a5;background:#fef2f2;color:var(--bad);font-weight:700}
+.pad button.cur{outline:2px solid var(--primary);outline-offset:-2px;color:var(--primary);font-weight:700}
 
-@media (min-width:900px) and (max-height:700px){
-  .quiz-main{padding:9px}
-  .qfig{height:168px;margin-bottom:9px}
-  .qtext{font-size:15px;margin-bottom:9px}
-  .opt{min-height:44px;padding:9px 11px;font-size:14px}
-  .opts{gap:7px}
-  .qfoot{margin-top:8px;padding-top:8px}
-  .qfoot button{min-height:40px;padding:9px 12px}
-  .qgrid button{min-height:34px}
-  .qres .big{font-size:26px}
+/* ---------- 태블릿 가로 : 화면 높이가 짧을 때 ---------- */
+@media (orientation:landscape) and (max-height:760px){
+  header{padding:6px 14px 4px}
+  header h1{font-size:16px}
+  nav{padding:5px 14px}
+  nav button{min-height:38px;padding:6px 12px;font-size:14px}
+  main{padding:8px 12px 10px}
+  .hint{font-size:12px;margin-top:5px}
+  .qfig{height:150px}
+  .opt{min-height:44px}
+  li .go{padding:10px}
 }
-@media (max-width:899px){
-  .quiz-main{min-height:0}
-  .qbody{overflow:visible}
+/* ---------- 태블릿 세로 ---------- */
+@media (orientation:portrait){
+  main{overflow-y:auto;overscroll-behavior:contain}
+  .panel{height:auto}
+  .panel.on{grid-template-columns:minmax(0,1fr)}
+  .wrap{flex:0 0 auto;height:44dvh;min-height:280px}
+  ul.check{overflow:visible;flex:0 0 auto}
+  .tools input[type=range]{width:100%}
+  .tools .grp{width:100%}
+  .qbody{overflow:visible;flex:0 0 auto}
   .qfig{height:200px}
-  .qside{overflow:visible;display:flex}
-  .qgrid{overflow:visible;grid-template-columns:repeat(8,minmax(0,1fr))}
-}
-@media (max-width:520px){
-  .qgrid{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .qfig{height:180px}
+  .pad{grid-template-columns:repeat(8,1fr);overflow:visible}
 }
 </style>
 </head>
@@ -279,7 +207,7 @@ var ACT = [
       sym:'점 P는 직선 l 위에 있지 않다'}
    ]},
   {key:'a2', tab:'평면에서 두 직선', title:'한 평면 위의 두 직선',
-   hint:'직선 m의 손잡이(○)를 끌면 방향이 바뀌고, 직선 m의 가운데를 끌면 통째로 움직입니다.',
+   hint:'손잡이(○)를 끌면 그 점만 움직여 직선 m의 기울기가 바뀌고, 가운데를 끌면 기울기를 유지한 채 통째로 움직입니다. 평행/수직 근처에서는 잠깐 붙지만 조금 더 끌면 풀립니다.',
    items:[
      {id:'cross',name:'한 점에서 만난다',
       desc:'두 직선이 오직 한 점에서 만납니다. 이 점을 교점이라고 합니다.',
@@ -389,45 +317,49 @@ ACT.forEach(function(a, i){
 });
 
 /* ------------------------------------------------------------------
-   활동 6 : 연습문제 — 탭과 화면 틀 만들기
+   연습문제 탭 / 패널
 ------------------------------------------------------------------ */
-var QTAB = document.createElement('button');
-QTAB.type='button'; QTAB.setAttribute('role','tab'); QTAB.dataset.key='quiz';
-QTAB.innerHTML = '<span class="n">6</span>연습문제<span class="cnt" data-cnt="quiz">0/0</span>';
-QTAB.setAttribute('aria-selected','false');
-QTAB.addEventListener('click', function(){ show('quiz'); });
-tabs.appendChild(QTAB);
+var qbtn = document.createElement('button');
+qbtn.type='button'; qbtn.setAttribute('role','tab'); qbtn.dataset.key='quiz';
+qbtn.innerHTML = '<span class="n">'+(ACT.length+1)+'</span>연습문제<span class="cnt" data-qcnt>0/0</span>';
+qbtn.setAttribute('aria-selected','false');
+qbtn.addEventListener('click', function(){ show('quiz'); });
+tabs.appendChild(qbtn);
 
-var QSEC = document.createElement('section');
-QSEC.className='panel'; QSEC.dataset.key='quiz';
-QSEC.innerHTML =
-  '<div class="card quiz-main">'
+var qsec = document.createElement('section');
+qsec.className='panel'; qsec.dataset.key='quiz';
+qsec.innerHTML =
+  '<div class="card quiz">'
   + '<div class="qhead">'
-    + '<span class="qnum" id="qnum">1 / 1</span>'
-    + '<span class="qcat" id="qcat">—</span>'
-    + '<span class="qbar"><i id="qbar"></i></span>'
+    + '<span class="qno" data-qno>문제</span>'
+    + '<span class="badge" data-qarea></span>'
+    + '<span class="badge tp" data-qtype></span>'
+    + '<span class="bar" data-qbar><i></i></span>'
   + '</div>'
-  + '<div class="qbody" id="qbody">'
-    + '<div id="qzone">'
-      + '<div class="qtext" id="qtext"></div>'
-      + '<div class="qfig off" id="qfig"><canvas data-cv="quiz"></canvas></div>'
-      + '<div class="qtip" id="qtip"></div>'
-      + '<div class="opts" id="qopts"></div>'
-      + '<div class="sol" id="qsol"></div>'
+  + '<div class="qbody">'
+    + '<div data-qmain>'
+      + '<div class="qtext" data-qtext></div>'
+      + '<div class="qfig" data-qfig><canvas data-cv="quiz"></canvas></div>'
+      + '<div class="opts" data-qopts></div>'
+      + '<div class="exp" data-qexp></div>'
     + '</div>'
-    + '<div class="qres" id="qresult" style="display:none"></div>'
+    + '<div class="result" data-qres></div>'
   + '</div>'
-  + '<div class="qfoot" id="qfoot"></div>'
+  + '<div class="qfoot">'
+    + '<button type="button" data-qprev>이전 문제</button>'
+    + '<button type="button" class="main" data-qcheck>정답 확인</button>'
+    + '<button type="button" data-qnext>다음 문제</button>'
+  + '</div>'
   + '</div>'
   + '<aside class="card qside">'
-    + '<h2>문제 풀이 현황</h2>'
-    + '<div class="cap">번호를 누르면 그 문제로 바로 이동합니다.</div>'
-    + '<div class="scbox"><span>맞힌 문제</span><b id="qsc">0 / 0</b></div>'
-    + '<div class="qgrid" id="qgrid"></div>'
-    + '<div class="foot"><span id="qsolved">푼 문제 0 / 0</span>'
-    + '<button type="button" id="qreset">전체 다시 풀기</button></div>'
+    + '<h2>풀이 현황</h2>'
+    + '<div class="cap">번호를 누르면 그 문제로 바로 갑니다.</div>'
+    + '<div class="score">맞힌 문제 <b data-qok>0</b> <span data-qtot></span></div>'
+    + '<div class="pad" data-qpad></div>'
+    + '<div class="foot"><span data-qleft></span>'
+    + '<button type="button" data-qreset>전체 다시 풀기</button></div>'
   + '</aside>';
-main.appendChild(QSEC);
+main.appendChild(qsec);
 
 function q(sel){ return document.querySelector(sel); }
 function panelOf(k){ return q('.panel[data-key="'+k+'"]'); }
@@ -523,8 +455,8 @@ ACT.forEach(function(a){
   CV[a.key] = {el:el, ctx:el.getContext('2d'), w:10, h:10};
 });
 (function(){
-  var qc = q('[data-cv="quiz"]');
-  if(qc){ CV.quiz = {el:qc, ctx:qc.getContext('2d'), w:10, h:10}; }
+  var el = q('[data-cv="quiz"]');
+  CV.quiz = {el:el, ctx:el.getContext('2d'), w:10, h:10};
 })();
 
 function fit(k){
@@ -670,7 +602,14 @@ function bind1(){
 /* ------------------------------------------------------------------
    활동 2 : 한 평면 위의 두 직선
 ------------------------------------------------------------------ */
-var S2 = {m1:{x:.28,y:.16}, m2:{x:.74,y:.86}, drag:null, last:null};
+var ANG_ON = 5, ANG_OFF = 9;    /* 평행·수직 자석이 붙는 각도 / 풀리는 각도 (도) */
+var PX_ON = 10, PX_OFF = 17;    /* 직선 l과 겹칠 때 붙는 거리 / 풀리는 거리 (px) */
+var S2 = {
+  m1:{x:.28,y:.16}, m2:{x:.74,y:.86},   /* 화면에 그려지는 좌표(0~1) */
+  r1:null, r2:null,                     /* 손가락이 실제로 끌고 있는 원래 좌표(px) */
+  drag:null, last:null,
+  kPara:false, kPerp:false, kSame:false  /* 지금 붙어 있는 자석 종류 */
+};
 function px2(p){ var c=CV.a2; return {x:p.x*c.w, y:p.y*c.h}; }
 function un2(p){ var c=CV.a2; return {x:p.x/c.w, y:p.y/c.h}; }
 function ang2(a,b){
@@ -724,6 +663,11 @@ function draw2(){
       note = note || '(두 직선이 이루는 각 약 '+Math.round(a)+'도)';
     }
   }
+  /* 자석이 붙어 있는 동안만 안내 문구 */
+  if(S2.drag && (S2.kPara || S2.kPerp || S2.kSame)){
+    var msg = S2.kSame ? '일치에 붙음' : (S2.kPara ? '평행에 붙음' : '수직에 붙음');
+    tag(ctx, msg+' · 더 끌면 풀림', c.w/2, 16, '#b45309', 12.5);
+  }
   var mid={x:(M1.x+M2.x)/2,y:(M1.y+M2.y)/2};
   dot(ctx,M1.x,M1.y,7,'#ffffff','#2563eb');
   dot(ctx,M2.x,M2.y,7,'#ffffff','#2563eb');
@@ -731,31 +675,70 @@ function draw2(){
   report('a2', id, note);
 }
 function pos2(e){ var r=CV.a2.el.getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top}; }
-function snap2(dragged){
+
+/* 드래그를 시작할 때 화면 좌표를 '원래 좌표'로 옮겨 담는다.
+   손가락 위치는 자석과 무관하게 따로 쌓이므로, 조금 더 끌면 자석이 풀린다. */
+function bake2(){
+  S2.r1 = px2(S2.m1);
+  S2.r2 = px2(S2.m2);
+  var a = ang2(S2.r1, S2.r2), yl = CV.a2.h/2;
+  S2.kPara = (a<0.5 && Math.abs(S2.r1.y-yl)>=1);
+  S2.kSame = (a<0.5 && Math.abs(S2.r1.y-yl)<1);
+  S2.kPerp = (Math.abs(a-90)<0.5);
+}
+
+/* 원래 좌표 -> 화면 좌표.
+   손잡이를 끌 때는 반대쪽 점을 축으로 삼아 '끄는 점만' 옮기므로 기울기가 바뀐다. */
+function tolOn(L){  return Math.min(Math.max(L*Math.tan(ANG_ON*Math.PI/180), 10), 18); }
+function tolOff(L){ return Math.min(Math.max(L*Math.tan(ANG_OFF*Math.PI/180), 18), 30); }
+function apply2(dragged){
   var c=CV.a2, yl=c.h/2;
-  var M1=px2(S2.m1), M2=px2(S2.m2);
-  var a=ang2(M1,M2);
-  if(a<=6){
-    if(dragged==='m1') M2.y=M1.y;
-    else if(dragged==='m2') M1.y=M2.y;
-    else { var av=(M1.y+M2.y)/2; M1.y=av; M2.y=av; }
-    if(Math.abs(M1.y-yl)<16){ M1.y=yl; M2.y=yl; }
-  }else if(Math.abs(a-90)<=6){
-    if(dragged==='m1') M2.x=M1.x;
-    else if(dragged==='m2') M1.x=M2.x;
-    else { var ax=(M1.x+M2.x)/2; M1.x=ax; M2.x=ax; }
+  var A={x:S2.r1.x, y:S2.r1.y};
+  var B={x:S2.r2.x, y:S2.r2.y};
+  if(dragged==='body'){
+    /* 통째로 옮기기 : 기울기는 그대로 두고 직선 l과 겹칠 때만 자석 */
+    if(Math.abs(A.y-B.y)<0.5){
+      var tolS=(S2.kSame?PX_OFF:PX_ON);
+      if(Math.abs(A.y-yl)<=tolS){ var dz=yl-A.y; A.y+=dz; B.y+=dz; S2.kSame=true; }
+      else S2.kSame=false;
+    }else{
+      S2.kSame=false;
+    }
+  }else{
+    var Q = (dragged==='m1') ? A : B;   /* 끌고 있는 점 */
+    var P = (dragged==='m1') ? B : A;   /* 회전축이 되는 점 */
+    var L = Math.hypot(Q.x-P.x, Q.y-P.y);
+    var offH = Math.abs(Q.y-P.y);       /* 수평(평행)에서 벗어난 양 */
+    var offV = Math.abs(Q.x-P.x);       /* 수직에서 벗어난 양 */
+    var tolP = (S2.kPara||S2.kSame) ? tolOff(L) : tolOn(L);
+    var tolR = S2.kPerp ? tolOff(L) : tolOn(L);
+    if(L < 24){
+      S2.kPara=false; S2.kPerp=false; S2.kSame=false;
+    }else if(offH<=tolP && offH<=offV){
+      Q.y = P.y;                        /* 평행(또는 일치) 자석 : 축과 같은 높이로 */
+      S2.kPerp=false;
+      var tolS2=(S2.kSame?PX_OFF:PX_ON);
+      if(Math.abs(P.y-yl)<=tolS2){ P.y=yl; Q.y=yl; S2.kSame=true; S2.kPara=false; }
+      else { S2.kSame=false; S2.kPara=true; }
+    }else if(offV<=tolR){
+      Q.x = P.x;                        /* 수직 자석 */
+      S2.kPerp=true; S2.kPara=false; S2.kSame=false;
+    }else{
+      S2.kPara=false; S2.kPerp=false; S2.kSame=false;
+    }
   }
-  S2.m1=un2(M1); S2.m2=un2(M2);
+  S2.m1=un2(A); S2.m2=un2(B);
 }
 function bind2(){
   var el=CV.a2.el;
   el.addEventListener('pointerdown', function(e){
     if(STATE.a2.frozen) return;
     var p=pos2(e), M1=px2(S2.m1), M2=px2(S2.m2);
-    if(dist(p,M1)<28) S2.drag='m1';
-    else if(dist(p,M2)<28) S2.drag='m2';
-    else if(distPL(p,M1,M2)<24) { S2.drag='body'; S2.last=p; }
+    if(dist(p,M1)<30) S2.drag='m1';
+    else if(dist(p,M2)<30) S2.drag='m2';
+    else if(distPL(p,M1,M2)<26) { S2.drag='body'; S2.last=p; }
     else return;
+    bake2();
     STATE.a2.live=true;
     el.setPointerCapture(e.pointerId); e.preventDefault();
   });
@@ -765,17 +748,35 @@ function bind2(){
     p.x=Math.max(12,Math.min(c.w-12,p.x)); p.y=Math.max(12,Math.min(c.h-12,p.y));
     if(S2.drag==='body'){
       var dx=p.x-S2.last.x, dy=p.y-S2.last.y;
-      var M1=px2(S2.m1), M2=px2(S2.m2);
-      M1.x+=dx; M1.y+=dy; M2.x+=dx; M2.y+=dy;
-      S2.m1=un2(M1); S2.m2=un2(M2); S2.last=p;
+      var lo=12, hiX=c.w-12, hiY=c.h-12;
+      dx = Math.max(lo-Math.min(S2.r1.x,S2.r2.x), Math.min(dx, hiX-Math.max(S2.r1.x,S2.r2.x)));
+      dy = Math.max(lo-Math.min(S2.r1.y,S2.r2.y), Math.min(dy, hiY-Math.max(S2.r1.y,S2.r2.y)));
+      S2.r1.x+=dx; S2.r1.y+=dy; S2.r2.x+=dx; S2.r2.y+=dy;
+      S2.last=p;
+    }else if(S2.drag==='m1'){
+      S2.r1={x:p.x,y:p.y};
     }else{
-      if(S2.drag==='m1') S2.m1=un2(p); else S2.m2=un2(p);
+      S2.r2={x:p.x,y:p.y};
     }
-    snap2(S2.drag);
+    apply2(S2.drag);
     draw2(); e.preventDefault();
   });
-  el.addEventListener('pointerup', function(){ S2.drag=null; });
-  el.addEventListener('pointercancel', function(){ S2.drag=null; });
+  function end2(){
+    if(!S2.drag) return;
+    S2.drag=null;
+    draw2();
+  }
+  el.addEventListener('pointerup', end2);
+  el.addEventListener('pointercancel', end2);
+
+  var tool=q('[data-tool="a2"]');
+  tool.innerHTML = '<button type="button" data-r2="1">직선 m 처음 위치로</button>';
+  tool.querySelector('[data-r2]').addEventListener('click', function(){
+    if(STATE.a2.frozen) return;
+    S2.m1={x:.28,y:.16}; S2.m2={x:.74,y:.86};
+    S2.kPara=false; S2.kPerp=false; S2.kSame=false;
+    draw2();
+  });
 }
 
 /* ------------------------------------------------------------------
@@ -1103,393 +1104,321 @@ function bindSpace(k, S, drawFn, sliders){
 
 
 /* ------------------------------------------------------------------
-   활동 6 : 연습문제 — 문항 / 채점 / 해설
+   연습문제 : 문항 데이터
 ------------------------------------------------------------------ */
 var QUIZ = [
-  {cat:'점과 직선', act:'a1',
-   q:'직선 l이 점 P를 지날 때, 점 P와 직선 l의 위치 관계를 바르게 나타낸 것은?',
-   ch:['점 P는 직선 l 위에 있다','점 P는 직선 l 위에 있지 않다','점 P와 직선 l은 평행하다','점 P와 직선 l은 수직이다'],
-   ans:[0],
-   why:'직선이 어떤 점을 지나면 그 점은 그 직선 위에 있다고 합니다. 평행과 수직은 두 직선, 직선과 평면, 두 평면 사이에서 쓰는 말이므로 점과 직선 사이에는 쓰지 않습니다.'},
+ {area:'점과 직선', act:'a1', type:'4지선다',
+  text:'점 P가 직선 l <b>위에 있다</b>는 것은 어떤 뜻입니까?',
+  opts:['직선 l이 점 P를 지난다','점 P가 직선 l보다 위쪽에 있다','점 P와 직선 l의 거리가 가장 짧다','직선 l이 점 P에서 꺾인다'],
+  ans:[0],
+  exp:'“점이 직선 위에 있다”는 말은 위치가 위쪽이라는 뜻이 아니라, 그 직선이 그 점을 지난다는 뜻입니다. 직선이 점을 지나지 않으면 점 P는 직선 l 위에 있지 않다고 합니다.'},
 
-  {cat:'점과 직선', act:'a1',
-   q:'점 P가 직선 l 위에 있지 않을 때 알 수 있는 사실은?',
-   ch:['직선 l이 점 P를 지난다','직선 l은 점 P를 지나지 않는다','점 P와 직선 l 사이의 거리는 0이다','직선 l 위의 점은 하나뿐이다'],
-   ans:[1],
-   why:'점 P가 직선 l 위에 있지 않다는 것은 직선 l이 점 P를 지나지 않는다는 뜻입니다. 이때 점 P에서 직선 l까지의 거리는 0보다 큽니다.'},
+ {area:'점과 직선', act:'a1', type:'O/X',
+  text:'한 점을 지나는 직선은 무수히 많이 그을 수 있습니다.',
+  opts:['O (옳다)','X (옳지 않다)'],
+  ans:[0],
+  exp:'한 점만 정해져 있으면 방향을 자유롭게 바꿀 수 있으므로 직선은 무수히 많습니다. 반대로 서로 다른 두 점을 지나는 직선은 오직 하나뿐입니다.'},
 
-  {cat:'평면에서 두 직선', act:'a2', multi:true,
-   q:'한 평면 위에 있는 서로 다른 두 직선의 위치 관계로 알맞은 것을 모두 고르시오. (2개)',
-   ch:['한 점에서 만난다','평행하다','꼬인 위치에 있다','일치한다'],
-   ans:[0,1],
-   why:'한 평면 위의 서로 다른 두 직선은 만나거나 만나지 않거나 둘 중 하나입니다. 만나면 교점이 1개 생기고, 만나지 않으면 평행합니다. 꼬인 위치는 공간에서만 생기고, 서로 다른 두 직선이므로 일치할 수는 없습니다.'},
+ {area:'평면에서 두 직선', act:'a2', type:'4지선다',
+  text:'한 평면 위에 있는 서로 다른 두 직선의 위치 관계로 <b>있을 수 없는</b> 것은 무엇입니까?',
+  opts:['한 점에서 만난다','평행하다','일치한다','꼬인 위치에 있다'],
+  ans:[3],
+  exp:'꼬인 위치는 두 직선이 한 평면 위에 있지 않을 때만 생기므로, 공간에서만 나타납니다. 한 평면 위의 두 직선은 만나거나 평행하거나(서로 다른 두 직선일 때) 일치합니다.'},
 
-  {cat:'평면에서 두 직선', act:'a2', ox:true,
-   q:'한 평면 위의 두 직선 l, m이 만나서 이루는 각이 직각이면 l ⊥ m 으로 나타낸다.',
-   ch:['맞다 (O)','틀리다 (X)'],
-   ans:[0],
-   why:'두 직선이 만나서 이루는 각이 직각일 때 두 직선은 수직이라 하고 기호로 l ⊥ m 과 같이 나타냅니다. 수직으로 만나는 것도 “한 점에서 만나는” 경우에 속합니다.'},
+ {area:'평면에서 두 직선', act:'a2', type:'4지선다',
+  text:'한 평면 위의 서로 다른 두 직선 l, m이 <b>만나지 않을</b> 때, 두 직선의 관계를 바르게 나타낸 것은 무엇입니까?',
+  opts:['l ⊥ m','l ∥ m','l = m','l ⊂ m'],
+  ans:[1],
+  exp:'한 평면 위에서 만나지 않는 두 직선을 평행선이라 하고 l ∥ m으로 씁니다. l ⊥ m은 두 직선이 만나서 직각을 이룰 때 쓰는 기호입니다.'},
 
-  {cat:'공간에서 두 직선', act:'a3',
-   q:'공간에서 두 직선이 꼬인 위치에 있다는 것은 어떤 뜻인가?',
-   ch:['만나지도 않고 평행하지도 않다','만나지만 수직은 아니다','한 평면 위에서 만나지 않는다','평행하면서 동시에 만난다'],
-   ans:[0],
-   why:'꼬인 위치에 있는 두 직선은 만나지도 않고 평행하지도 않습니다. 이런 두 직선은 한 평면 위에 있지 않으며, 공간에서만 생기는 위치 관계입니다.'},
+ {area:'공간에서 두 직선', act:'a3', type:'4지선다',
+  text:'직육면체 ABCD-EFGH에서 모서리 <b>AB</b>와 꼬인 위치에 있는 모서리는 모두 몇 개입니까?',
+  fig:{blue:[['A','B']], red:[['F','G'],['H','E'],['C','G'],['D','H']]},
+  opts:['2개','3개','4개','5개'],
+  ans:[2],
+  exp:'전체 모서리 12개 중 AB 자신을 빼면 11개입니다. AB와 만나는 것이 BC, AD, AE, BF의 4개, 평행한 것이 CD, EF, GH의 3개이므로 남는 4개(FG, HE, CG, DH)가 꼬인 위치입니다. 그림에서 붉은 모서리가 그 4개입니다.'},
 
-  {cat:'공간에서 두 직선', act:'a3',
-   q:'직육면체 ABCD-EFGH에서 모서리 AB와 평행한 모서리는 모두 몇 개인가?',
-   tip:'파란색으로 표시된 모서리가 AB입니다. 화면의 직육면체를 보고 세어 보세요.',
-   fig:{hi:['AB']},
-   ch:['1개','2개','3개','4개'],
-   ans:[2],
-   why:'모서리 AB와 평행한 모서리는 DC, EF, HG의 3개입니다. 방향이 같고 만나지 않는 모서리를 찾으면 됩니다.'},
+ {area:'공간에서 두 직선', act:'a3', type:'4지선다',
+  text:'직육면체 ABCD-EFGH에서 모서리 <b>AE</b>와 평행한 모서리는 모두 몇 개입니까?',
+  fig:{blue:[['A','E']], red:[['B','F'],['C','G'],['D','H']]},
+  opts:['1개','2개','3개','4개'],
+  ans:[2],
+  exp:'AE는 밑면에 수직인 모서리입니다. 같은 방향의 수직 모서리 BF, CG, DH의 3개가 AE와 평행합니다.'},
 
-  {cat:'공간에서 두 직선', act:'a3',
-   q:'직육면체 ABCD-EFGH에서 모서리 AB와 꼬인 위치에 있는 모서리를 모두 고른 것은?',
-   tip:'파란색 모서리가 AB입니다. 만나는 모서리와 평행한 모서리를 먼저 지워 보세요.',
-   fig:{hi:['AB']},
-   ch:['모서리 CG, DH, FG, EH','모서리 DC, EF, HG','모서리 AD, BC, AE, BF','모서리 DC, EF, CG, DH'],
-   ans:[0],
-   why:'모서리 AB와 만나는 것은 AD, BC, AE, BF의 4개, 평행한 것은 DC, EF, HG의 3개입니다. 남은 CG, DH, FG, EH의 4개가 AB와 꼬인 위치에 있습니다.'},
+ {area:'공간에서 두 직선', act:'a3', type:'4지선다',
+  text:'공간에서 두 직선이 <b>꼬인 위치에 있다</b>는 것은 어떤 경우입니까?',
+  opts:['만나지도 않고 평행하지도 않은 경우','만나지만 수직이 아닌 경우','평행하면서 길이가 다른 경우','한 평면 위에서 만나지 않는 경우'],
+  ans:[0],
+  exp:'꼬인 위치에 있는 두 직선은 만나지도 않고 평행하지도 않습니다. 이때 두 직선은 한 평면 위에 있지 않습니다. 한 평면 위에서 만나지 않는 경우는 평행입니다.'},
 
-  {cat:'공간에서 두 직선', act:'a3',
-   q:'직육면체 ABCD-EFGH에서 모서리 AE와 꼬인 위치에 있는 모서리는 모두 몇 개인가?',
-   tip:'파란색 모서리가 AE입니다.',
-   fig:{hi:['AE']},
-   ch:['2개','3개','4개','5개'],
-   ans:[2],
-   why:'모서리 AE와 만나는 것은 AB, AD, EF, EH의 4개, 평행한 것은 BF, CG, DH의 3개입니다. 남은 BC, DC, FG, HG의 4개가 꼬인 위치에 있습니다.'},
+ {area:'공간에서 두 직선', act:'a3', type:'4지선다',
+  text:'직육면체 ABCD-EFGH에서 모서리 <b>BC</b>와 꼬인 위치에 있는 모서리는 무엇입니까?',
+  fig:{blue:[['B','C']], red:[['E','F']]},
+  opts:['모서리 AB','모서리 AD','모서리 EF','모서리 CG'],
+  ans:[2],
+  exp:'모서리 AB와 CG는 BC와 한 점에서 만나고, 모서리 AD는 BC와 평행합니다. 모서리 EF는 BC와 만나지도 평행하지도 않으므로 꼬인 위치입니다.'},
 
-  {cat:'직선과 평면', act:'a4',
-   q:'공간에서 직선 l과 평면 P의 위치 관계가 될 수 없는 것은?',
-   ch:['한 점에서 만난다','직선 l이 평면 P에 포함된다','평행하다','꼬인 위치에 있다'],
-   ans:[3],
-   why:'직선과 평면의 위치 관계는 한 점에서 만나는 경우, 직선이 평면에 포함되는 경우, 평행한 경우의 세 가지입니다. 꼬인 위치는 두 직선 사이에서만 쓰는 말입니다.'},
+ {area:'직선과 평면', act:'a4', type:'4지선다',
+  text:'직육면체 ABCD-EFGH에서 면 <b>ABCD</b>와 평행한 모서리는 모두 몇 개입니까?',
+  fig:{face:[['A','B','C','D']], red:[['E','F'],['F','G'],['G','H'],['H','E']]},
+  opts:['2개','3개','4개','6개'],
+  ans:[2],
+  exp:'면 ABCD와 만나지 않는 모서리를 찾으면 됩니다. 아래 면의 모서리 EF, FG, GH, HE의 4개가 면 ABCD와 평행합니다. 세로 모서리 4개는 면 ABCD와 한 점에서 만나므로 평행이 아닙니다.'},
 
-  {cat:'직선과 평면', act:'a4',
-   q:'직선 l이 평면 P와 점 O에서 만나고, 점 O를 지나는 평면 P 위의 모든 직선과 수직일 때, 점 O를 무엇이라 하는가?',
-   ch:['교선','수선의 발','꼭짓점','교각'],
-   ans:[1],
-   why:'이때 직선 l을 평면 P의 수선이라 하고, 수선과 평면이 만나는 점 O를 수선의 발이라고 합니다. 기호로는 l ⊥ P 와 같이 나타냅니다.'},
+ {area:'직선과 평면', act:'a4', type:'4지선다',
+  text:'직육면체 ABCD-EFGH에서 면 <b>ABCD</b>와 수직인 모서리는 모두 몇 개입니까?',
+  fig:{face:[['A','B','C','D']], red:[['A','E'],['B','F'],['C','G'],['D','H']]},
+  opts:['2개','4개','6개','8개'],
+  ans:[1],
+  exp:'세로 모서리 AE, BF, CG, DH가 면 ABCD와 직교합니다. 이때 각 모서리는 면 ABCD의 수선이고, 만나는 점 A, B, C, D가 각각 수선의 발입니다.'},
 
-  {cat:'직선과 평면', act:'a4',
-   q:'직육면체 ABCD-EFGH에서 면 EFGH와 평행한 모서리는 모두 몇 개인가?',
-   tip:'파랗게 칠해진 면이 EFGH입니다.',
-   fig:{face:['EFGH']},
-   ch:['2개','3개','4개','6개'],
-   ans:[2],
-   why:'면 EFGH와 만나지 않는 모서리는 윗면의 AB, BC, CD, DA의 4개입니다. 밑면 위에 있는 모서리는 면에 포함되고, 세로 모서리는 면과 한 점에서 만나므로 평행이 아닙니다.'},
+ {area:'직선과 평면', act:'a4', type:'4지선다',
+  text:'직선 l이 평면 P에 <b>포함된다</b>는 것은 어떤 뜻입니까?',
+  opts:['직선 l과 평면 P가 한 점에서 만난다','직선 l 위의 모든 점이 평면 P 위에 있다','직선 l과 평면 P가 만나지 않는다','직선 l이 평면 P와 직각을 이룬다'],
+  ans:[1],
+  exp:'직선 위의 모든 점이 평면 위에 있을 때 직선이 평면에 포함된다고 합니다. 한 점에서만 만나면 “만난다”, 전혀 만나지 않으면 “평행하다”입니다.'},
 
-  {cat:'직선과 평면', act:'a4',
-   q:'직육면체 ABCD-EFGH에서 면 ABCD와 수직인 모서리를 모두 고른 것은?',
-   tip:'파랗게 칠해진 면이 ABCD입니다.',
-   fig:{face:['ABCD'], hi:['AE','BF','CG','DH']},
-   ch:['모서리 AE, BF, CG, DH','모서리 AB, BC, CD, DA','모서리 EF, FG, GH, HE','모서리 AE, BF뿐이다'],
-   ans:[0],
-   why:'세로 모서리 AE, BF, CG, DH는 각각 면 ABCD와 만나는 점을 지나는 그 면 위의 모든 직선과 수직이므로 면 ABCD의 수선입니다.'},
+ {area:'직선과 평면', act:'a4', type:'4지선다',
+  text:'직선 l이 평면 P와 점 O에서 직교할 때, 점 <b>O</b>를 무엇이라고 합니까?',
+  opts:['수선','수선의 발','교선','꼭짓점'],
+  ans:[1],
+  exp:'l ⊥ P일 때 직선 l을 평면 P의 수선이라 하고, 두 도형이 만나는 점 O를 수선의 발이라고 합니다. 교선은 두 평면이 만나서 생기는 직선입니다.'},
 
-  {cat:'두 평면', act:'a5',
-   q:'서로 다른 두 평면 P, Q가 만날 때 생기는 것은?',
-   ch:['교점 한 개','교선 한 개','교점 두 개','아무것도 생기지 않는다'],
-   ans:[1],
-   why:'서로 다른 두 평면이 만나면 만나는 부분은 하나의 직선이 되고, 이 직선을 두 평면의 교선이라고 합니다.'},
+ {area:'두 평면', act:'a5', type:'4지선다',
+  text:'직육면체 ABCD-EFGH에서 면 <b>ABCD</b>와 평행한 면은 무엇입니까?',
+  fig:{face:[['A','B','C','D']], faceRed:[['E','F','G','H']]},
+  opts:['면 ABFE','면 EFGH','면 BCGF','면 DAEH'],
+  ans:[1],
+  exp:'면 ABCD와 만나지 않는 면은 마주 보는 면 EFGH뿐입니다. 나머지 네 면은 면 ABCD와 만나서 교선이 생기고, 그 교선에서 직각을 이루므로 수직입니다.'},
 
-  {cat:'두 평면', act:'a5',
-   q:'직육면체 ABCD-EFGH에서 면 ABFE와 면 EFGH의 위치 관계로 옳은 것은?',
-   tip:'파란 면이 ABFE, 붉은 면이 EFGH입니다.',
-   fig:{face:['ABFE'], face2:['EFGH'], hi2:['EF']},
-   ch:['평행하다','교선 EF에서 만나고 서로 수직이다','일치한다','꼬인 위치에 있다'],
-   ans:[1],
-   why:'두 면은 모서리 EF에서 만나고 이때 두 면이 이루는 각이 직각이므로 서로 수직입니다. 기호로는 (면 ABFE) ⊥ (면 EFGH) 로 나타냅니다.'},
+ {area:'두 평면', act:'a5', type:'4지선다',
+  text:'직육면체 ABCD-EFGH에서 면 <b>ABCD</b>와 수직인 면은 모두 몇 개입니까?',
+  fig:{face:[['A','B','C','D']], faceRed:[['A','B','F','E'],['B','C','G','F']]},
+  opts:['2개','3개','4개','5개'],
+  ans:[2],
+  exp:'옆면 ABFE, BCGF, CDHG, DAEH의 4개가 면 ABCD와 수직입니다. 두 평면이 만나서 이루는 각이 직각이면 두 평면은 수직입니다.'},
 
-  {cat:'종합', act:'a5', ox:true,
-   q:'한 평면에 평행한 서로 다른 두 직선은 반드시 서로 평행하다.',
-   ch:['맞다 (O)','틀리다 (X)'],
-   ans:[1],
-   why:'평면에 평행한 두 직선은 서로 평행할 수도 있지만, 한 점에서 만나거나 꼬인 위치에 있을 수도 있습니다. 그림에서 밑면과 평행한 윗면의 모서리 AB와 BC는 서로 만납니다.'}
+ {area:'종합', act:'a3', type:'복수 정답(2개)',
+  text:'다음 중 <b>옳은 것을 2개</b> 고르세요.',
+  opts:['한 평면 위의 서로 다른 두 직선은 반드시 만난다',
+        '꼬인 위치에 있는 두 직선은 한 평면 위에 있지 않다',
+        '공간에서 만나지 않는 두 직선은 반드시 평행하다',
+        '한 평면에 수직인 서로 다른 두 직선은 서로 평행하다'],
+  ans:[1,3],
+  exp:'①은 평행할 수도 있으므로 옳지 않고, ③은 꼬인 위치일 수도 있으므로 옳지 않습니다. ②는 꼬인 위치의 정의이고, ④는 한 평면에 수직인 두 직선이 같은 방향을 향하므로 옳습니다.'}
 ];
 
-var QS = {i:0, pick:{}, mark:{}, view:'q'};
-
-function qEl(id){ return document.getElementById(id); }
-function actNo(k){
-  var n=0;
-  ACT.forEach(function(a,i){ if(a.key===k) n=i+1; });
-  return n;
+var QS = {i:0, sel:[], done:[], ok:[]};
+function qInit(){
+  QS.i=0; QS.sel=[]; QS.done=[]; QS.ok=[];
+  QUIZ.forEach(function(){ QS.sel.push([]); QS.done.push(false); QS.ok.push(false); });
 }
-function actName(k){
-  var s='';
-  ACT.forEach(function(a,i){ if(a.key===k) s=(i+1)+'. '+a.tab; });
-  return s;
-}
-function qCorrect(){ var n=0; for(var k in QS.mark){ if(QS.mark[k]===true) n++; } return n; }
-function qSolved(){ var n=0; for(var k in QS.mark){ if(QS.mark.hasOwnProperty(k)) n++; } return n; }
+qInit();
+q('[data-qtot]').textContent = '/ '+QUIZ.length+'문제';
 
-/* 직육면체 그림 */
+/* 문항 그림 : 직육면체를 고정 시점으로 그린다 */
+var QV = {yaw:-0.62, pitch:0.40};
 function drawQuizFig(){
+  var c=CV.quiz, ctx=c.ctx;
   var it = QUIZ[QS.i];
   if(!it || !it.fig) return;
-  var f=it.fig, c=CV.quiz, ctx=c.ctx;
-  ctx.clearRect(0,0,c.w,c.h);
-  ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,c.w,c.h);
-  var sc=Math.min(c.w,c.h)*0.42;
-  function PQ(v){
-    var yaw=-0.62, pit=0.42;
-    var cy=Math.cos(yaw), sy=Math.sin(yaw);
-    var x=v[0]*cy - v[1]*sy;
-    var y=v[0]*sy + v[1]*cy;
-    var z=v[2];
-    var cp=Math.cos(pit), sp=Math.sin(pit);
-    var y2=y*cp - z*sp;
-    var z2=y*sp + z*cp;
-    return {x:c.w/2 + x*sc, y:c.h/2 - z2*sc, d:y2};
-  }
-  var V=BOX.V, pts={}, n;
-  for(n in V){ pts[n]=PQ(V[n]); }
-  function face(nm, fc, st){
-    var arr=nm.split(''), i;
+  clearBg('quiz');
+  var V=BOX.V, pts={};
+  for(var kk in V){ pts[kk]=P3(V[kk],QV,'quiz'); }
+  function key(a,b){ return a<b ? a+b : b+a; }
+  var blue={}, red={};
+  (it.fig.blue||[]).forEach(function(e){ blue[key(e[0],e[1])]=true; });
+  (it.fig.red||[]).forEach(function(e){ red[key(e[0],e[1])]=true; });
+  function poly(f, fill, stroke){
     ctx.save(); ctx.beginPath();
-    for(i=0;i<arr.length;i++){
-      var p=pts[arr[i]];
-      if(i===0) ctx.moveTo(p.x,p.y); else ctx.lineTo(p.x,p.y);
-    }
+    ctx.moveTo(pts[f[0]].x, pts[f[0]].y);
+    for(var i=1;i<f.length;i++) ctx.lineTo(pts[f[i]].x, pts[f[i]].y);
     ctx.closePath();
-    ctx.fillStyle=fc; ctx.fill();
-    ctx.strokeStyle=st; ctx.lineWidth=2; ctx.stroke();
+    ctx.fillStyle=fill; ctx.fill();
+    ctx.strokeStyle=stroke; ctx.lineWidth=1.8; ctx.stroke();
     ctx.restore();
   }
-  (f.face||[]).forEach(function(s){ face(s,'rgba(37,99,235,0.13)','#2563eb'); });
-  (f.face2||[]).forEach(function(s){ face(s,'rgba(239,68,68,0.12)','#ef4444'); });
-  var hi=f.hi||[], hi2=f.hi2||[];
-  function has(list,e){ return list.indexOf(e[0]+e[1])>=0 || list.indexOf(e[1]+e[0])>=0; }
-  var order=BOX.E.map(function(e,i){ return {i:i, d:(pts[e[0]].d+pts[e[1]].d)/2}; });
-  order.sort(function(a,b){ return b.d-a.d; });
-  order.forEach(function(o){
-    var e=BOX.E[o.i];
-    var far=o.d>0.05;
-    var col = far ? '#cbd5e1' : '#64748b';
-    var wd=2, dash = far ? [6,5] : [];
-    if(has(hi,e)){ col='#2563eb'; wd=4.5; dash=[]; }
-    else if(has(hi2,e)){ col='#ef4444'; wd=4.5; dash=[]; }
+  (it.fig.faceRed||[]).forEach(function(f){ poly(f,'rgba(239,68,68,0.10)','#ef4444'); });
+  (it.fig.face||[]).forEach(function(f){ poly(f,'rgba(37,99,235,0.13)','#2563eb'); });
+  var dep = BOX.E.map(function(e,i){ return {i:i, d:(pts[e[0]].d+pts[e[1]].d)/2}; });
+  dep.sort(function(a,b){ return b.d-a.d; });
+  dep.forEach(function(o){
+    var e=BOX.E[o.i], k2=key(e[0],e[1]);
+    var far = o.d>0.05;
+    var col = blue[k2] ? '#2563eb' : (red[k2] ? '#ef4444' : (far ? '#cbd5e1' : '#64748b'));
+    var wd  = (blue[k2]||red[k2]) ? 4 : 2;
+    var dash = (far && !blue[k2] && !red[k2]) ? [6,5] : [];
     seg(ctx, pts[e[0]], pts[e[1]], col, wd, dash);
   });
-  for(n in pts){
-    var p2=pts[n];
-    var dx=p2.x-c.w/2, dy=p2.y-c.h/2, L=Math.hypot(dx,dy)||1;
-    dot(ctx,p2.x,p2.y,3.5,'#334155');
-    tag(ctx,n,p2.x+dx/L*15,p2.y+dy/L*15,'#334155',14);
+  for(var kk2 in pts){
+    dot(ctx, pts[kk2].x, pts[kk2].y, 3, '#94a3b8');
+    tag(ctx, kk2, pts[kk2].x+13, pts[kk2].y-11, '#475569', 12);
   }
 }
 
-function qBtn(txt, fn){
-  var b=document.createElement('button');
-  b.type='button'; b.textContent=txt;
-  b.addEventListener('click', fn);
-  return b;
-}
-function qLabel(it, j){
-  if(it.ox) return j===0 ? 'O' : 'X';
-  return String.fromCharCode(9312+j);
-}
-function qAnsText(it){
-  return it.ans.map(function(j){ return qLabel(it,j); }).join(', ');
-}
+var LT = ['①','②','③','④','⑤'];
+function qRender(){
+  var it = QUIZ[QS.i];
+  var n = QS.i+1;
+  q('[data-qno]').textContent = '문제 '+n+' / '+QUIZ.length;
+  q('[data-qarea]').textContent = it.area;
+  q('[data-qtype]').textContent = it.type;
+  var solved=0; QS.done.forEach(function(d){ if(d) solved++; });
+  q('[data-qbar] i').style.width = Math.round(solved/QUIZ.length*100)+'%';
+  q('[data-qres]').style.display='none';
+  q('[data-qmain]').style.display='block';
+  q('[data-qtext]').innerHTML = it.text;
+  var figEl = q('[data-qfig]');
+  figEl.style.display = it.fig ? 'block' : 'none';
 
-function qPick(j){
-  var i=QS.i, it=QUIZ[i];
-  if(QS.mark.hasOwnProperty(i)) return;
-  var p=(QS.pick[i]||[]).slice();
-  if(it.multi){
-    var k=p.indexOf(j);
-    if(k>=0) p.splice(k,1); else p.push(j);
+  var ow = q('[data-qopts]');
+  ow.innerHTML='';
+  it.opts.forEach(function(t, i){
+    var b=document.createElement('button');
+    b.type='button'; b.className='opt';
+    b.innerHTML = '<span class="lt">'+LT[i]+'</span><span>'+t+'</span>';
+    if(QS.sel[QS.i].indexOf(i)>=0) b.className='opt sel';
+    if(QS.done[QS.i]){
+      if(it.ans.indexOf(i)>=0) b.className='opt ok';
+      else if(QS.sel[QS.i].indexOf(i)>=0) b.className='opt no';
+      b.disabled=true;
+    }else{
+      b.addEventListener('click', function(){ qPick(i); });
+    }
+    ow.appendChild(b);
+  });
+
+  var ex = q('[data-qexp]');
+  if(QS.done[QS.i]){
+    var right = QS.ok[QS.i];
+    var ansTxt = it.ans.map(function(i){ return LT[i]; }).join(', ');
+    ex.style.display='block';
+    ex.innerHTML =
+      '<div class="eh '+(right?'ok':'no')+'">'+(right?'정답입니다':'다시 확인해 보세요')+' · 정답 '+ansTxt+'</div>'
+      + '<div class="eb">'+it.exp+'</div>'
+      + '<button type="button" class="goact" data-goact="'+it.act+'">관련 활동 다시 해보기</button>';
+    ex.querySelector('[data-goact]').addEventListener('click', function(){ show(it.act); });
   }else{
-    p=[j];
+    ex.style.display='none'; ex.innerHTML='';
   }
-  QS.pick[i]=p;
-  renderQuiz();
+
+  var ck = q('[data-qcheck]');
+  if(QS.done[QS.i]){
+    ck.textContent='다시 풀기'; ck.disabled=false;
+  }else{
+    ck.textContent='정답 확인';
+    ck.disabled = QS.sel[QS.i].length===0;
+  }
+  q('[data-qprev]').disabled = (QS.i===0);
+  var nx = q('[data-qnext]');
+  nx.textContent = (QS.i===QUIZ.length-1) ? '결과 보기' : '다음 문제';
+  nx.disabled=false;
+
+  qPad();
+  if(it.fig){ requestAnimationFrame(function(){ if(fit('quiz')) drawQuizFig(); }); }
+}
+function qPick(i){
+  var it=QUIZ[QS.i], sel=QS.sel[QS.i];
+  var many = it.ans.length>1;
+  var at=sel.indexOf(i);
+  if(many){
+    if(at>=0) sel.splice(at,1);
+    else{ if(sel.length>=it.ans.length) sel.shift(); sel.push(i); }
+  }else{
+    QS.sel[QS.i] = (at>=0) ? [] : [i];
+  }
+  qRender();
 }
 function qCheck(){
-  var i=QS.i, it=QUIZ[i];
-  var p=(QS.pick[i]||[]).slice().sort(function(a,b){ return a-b; });
-  var a=it.ans.slice().sort(function(x,y){ return x-y; });
-  var ok = (p.length===a.length);
-  if(ok){ for(var k=0;k<a.length;k++){ if(p[k]!==a[k]) ok=false; } }
-  QS.mark[i]=ok;
-  renderQuiz();
-}
-function qGo(n){
-  if(n<0) n=0;
-  if(n>QUIZ.length-1) n=QUIZ.length-1;
-  QS.i=n; QS.view='q';
-  renderQuiz();
-  var body=qEl('qbody'); if(body) body.scrollTop=0;
-}
-function qRetryOne(){
-  var i=QS.i;
-  delete QS.mark[i];
-  QS.pick[i]=[];
-  renderQuiz();
-}
-function qResetAll(){
-  QS.i=0; QS.pick={}; QS.mark={}; QS.view='q';
-  renderQuiz();
-}
-
-function renderResult(){
-  var box=qEl('qresult');
-  var n=QUIZ.length, c=qCorrect(), s=qSolved();
-  var cats=[], map={};
-  QUIZ.forEach(function(it,i){
-    if(!map[it.cat]){ map[it.cat]={cat:it.cat, act:it.act, tot:0, ok:0}; cats.push(map[it.cat]); }
-    map[it.cat].tot++;
-    if(QS.mark[i]===true) map[it.cat].ok++;
-  });
-  var rows='';
-  cats.forEach(function(o){
-    rows += '<tr><td>'+o.cat+'</td><td class="n">'+o.ok+' / '+o.tot+'</td></tr>';
-  });
-  var wrongs=[];
-  QUIZ.forEach(function(it,i){ if(QS.mark[i]===false) wrongs.push(i); });
-  var wh='';
-  if(wrongs.length){
-    wh = '<div class="line" style="margin-top:14px">다시 풀어 볼 문제</div><div class="wrongs">'
-       + wrongs.map(function(i){ return '<button type="button" data-goq="'+i+'">'+(i+1)+'번</button>'; }).join('')
-       + '</div>';
-  }else if(s===n){
-    wh = '<div class="allok">모든 문제를 맞혔습니다. 점, 직선, 평면의 위치 관계를 잘 이해했습니다.</div>';
+  if(QS.done[QS.i]){
+    QS.done[QS.i]=false; QS.ok[QS.i]=false; QS.sel[QS.i]=[];
+    qRender(); return;
   }
-  box.innerHTML =
-    '<div class="big">'+c+'<small> / '+n+' 문제 정답</small></div>'
-    + '<div class="line">푼 문제 '+s+'개 · 정답률 '+(s?Math.round(c/s*100):0)+'%</div>'
-    + '<table><thead><tr><th>영역</th><th class="n">정답 수</th></tr></thead><tbody>'+rows+'</tbody></table>'
-    + wh;
-  var ws=box.querySelectorAll('[data-goq]');
-  for(var i2=0;i2<ws.length;i2++){
-    (function(b){
-      b.addEventListener('click', function(){ qGo(parseInt(b.dataset.goq,10)); });
-    })(ws[i2]);
-  }
+  var it=QUIZ[QS.i], sel=QS.sel[QS.i].slice().sort();
+  var ans=it.ans.slice().sort();
+  var same = sel.length===ans.length;
+  if(same){ for(var i=0;i<ans.length;i++){ if(sel[i]!==ans[i]) same=false; } }
+  QS.done[QS.i]=true; QS.ok[QS.i]=same;
+  qRender();
 }
-
-function renderQuizSide(){
-  var g=qEl('qgrid');
-  g.innerHTML='';
+function qPad(){
+  var pad=q('[data-qpad]');
+  pad.innerHTML='';
   QUIZ.forEach(function(it,i){
     var b=document.createElement('button');
     b.type='button'; b.textContent=(i+1);
-    var cls='';
-    if(QS.mark[i]===true) cls=' ok';
-    else if(QS.mark[i]===false) cls=' no';
-    if(i===QS.i && QS.view==='q') cls+=' cur';
-    b.className=cls.replace(/^\s+/,'');
-    b.addEventListener('click', function(){ qGo(i); });
-    g.appendChild(b);
+    var cls=[];
+    if(QS.done[i]) cls.push(QS.ok[i]?'ok':'no');
+    if(i===QS.i) cls.push('cur');
+    b.className=cls.join(' ');
+    b.addEventListener('click', function(){ QS.i=i; qRender(); });
+    pad.appendChild(b);
   });
-  qEl('qsc').textContent = qCorrect()+' / '+QUIZ.length;
-  qEl('qsolved').textContent = '푼 문제 '+qSolved()+' / '+QUIZ.length;
-  q('[data-cnt="quiz"]').textContent = qCorrect()+'/'+QUIZ.length;
+  var ok=0, done=0;
+  QS.ok.forEach(function(v){ if(v) ok++; });
+  QS.done.forEach(function(v){ if(v) done++; });
+  q('[data-qok]').textContent = ok;
+  q('[data-qleft]').textContent = '푼 문제 '+done+' / '+QUIZ.length;
+  q('[data-qcnt]').textContent = ok+'/'+QUIZ.length;
 }
-
-function renderQuiz(){
-  renderQuizSide();
-  if(QS.view==='result'){
-    qEl('qzone').style.display='none';
-    qEl('qresult').style.display='block';
-    qEl('qnum').textContent='결과';
-    qEl('qcat').textContent='연습문제 정리';
-    qEl('qbar').style.width='100%';
-    renderResult();
-    var ft0=qEl('qfoot'); ft0.innerHTML='';
-    ft0.appendChild(qBtn('문제로 돌아가기', function(){ qGo(QS.i); }));
-    var rb=qBtn('전체 다시 풀기', qResetAll); rb.className='pri';
-    ft0.appendChild(rb);
-    return;
-  }
-  qEl('qzone').style.display='block';
-  qEl('qresult').style.display='none';
-
-  var i=QS.i, it=QUIZ[i];
-  var marked = QS.mark.hasOwnProperty(i);
-  var pick = QS.pick[i]||[];
-
-  qEl('qnum').textContent=(i+1)+' / '+QUIZ.length;
-  qEl('qcat').textContent=it.cat;
-  qEl('qbar').style.width=Math.round((i+1)/QUIZ.length*100)+'%';
-  qEl('qtext').textContent=(i+1)+'. '+it.q;
-  qEl('qfig').className='qfig'+(it.fig?'':' off');
-  var tip=qEl('qtip');
-  tip.textContent=it.tip||'';
-  tip.style.display=it.tip?'block':'none';
-
-  var opts=qEl('qopts');
-  opts.className='opts'+(it.ox?' ox':'');
-  opts.innerHTML='';
-  it.ch.forEach(function(txt,j){
-    var b=document.createElement('button');
-    b.type='button';
-    var cls='opt';
-    if(marked){
-      b.disabled=true;
-      if(it.ans.indexOf(j)>=0) cls='opt right';
-      else if(pick.indexOf(j)>=0) cls='opt wrong';
-    }else if(pick.indexOf(j)>=0){
-      cls='opt sel';
-    }
-    b.className=cls;
-    b.innerHTML='<span class="lb">'+qLabel(it,j)+'</span><span class="tx">'+txt+'</span>';
-    if(!marked){ b.addEventListener('click', function(){ qPick(j); }); }
-    opts.appendChild(b);
+function qResult(){
+  var ok=0; QS.ok.forEach(function(v){ if(v) ok++; });
+  var areas={}, order=[];
+  QUIZ.forEach(function(it,i){
+    if(!areas[it.area]){ areas[it.area]={n:0,c:0}; order.push(it.area); }
+    areas[it.area].n++;
+    if(QS.ok[i]) areas[it.area].c++;
   });
-
-  var sol=qEl('qsol');
-  if(marked){
-    var ok=QS.mark[i]===true;
-    sol.className='sol on '+(ok?'ok':'no');
-    sol.innerHTML='<div class="r">'+(ok?'정답입니다':'아쉽습니다. 해설을 확인해 보세요')+'</div>'
-      + '<div class="w"><b>정답 '+qAnsText(it)+'</b> — '+it.why+'</div>'
-      + (it.act?'<button type="button" class="link">관련 활동 '+actName(it.act)+' 다시 해보기</button>':'');
-    var lk=sol.querySelector('.link');
-    if(lk){ lk.addEventListener('click', function(){ show(it.act); }); }
-  }else{
-    sol.className='sol';
-    sol.innerHTML='';
-  }
-
-  var ft=qEl('qfoot');
-  ft.innerHTML='';
-  var pv=qBtn('이전 문제', function(){ qGo(i-1); });
-  pv.disabled=(i===0);
-  ft.appendChild(pv);
-  if(!marked){
-    var ck=qBtn(it.multi?'정답 확인 (2개 선택)':'정답 확인', qCheck);
-    ck.className='pri';
-    ck.disabled=(pick.length===0);
-    ft.appendChild(ck);
-  }else{
-    ft.appendChild(qBtn('다시 풀기', qRetryOne));
-    var nx = (i===QUIZ.length-1)
-      ? qBtn('결과 보기', function(){ QS.view='result'; renderQuiz(); })
-      : qBtn('다음 문제', function(){ qGo(i+1); });
-    nx.className='pri';
-    ft.appendChild(nx);
-  }
-
-  requestAnimationFrame(function(){ draw('quiz'); });
+  var rows='';
+  order.forEach(function(a){
+    rows += '<tr><td>'+a+'</td><td class="num">'+areas[a].c+' / '+areas[a].n+'</td></tr>';
+  });
+  var wrong=[];
+  QUIZ.forEach(function(it,i){ if(!QS.ok[i]) wrong.push(i+1); });
+  var el=q('[data-qres]');
+  el.innerHTML =
+    '<h3>연습문제 결과</h3>'
+    + '<div class="big">'+ok+' / '+QUIZ.length+'</div>'
+    + '<div style="font-size:13px;color:#6b7280;margin-bottom:10px">정답률 '+Math.round(ok/QUIZ.length*100)+'%</div>'
+    + '<table><thead><tr><th>영역</th><th style="text-align:right">정답 수</th></tr></thead><tbody>'+rows+'</tbody></table>'
+    + '<div class="wrong">'+(wrong.length? '다시 볼 문제 : '+wrong.join(', ')+'번' : '모든 문제를 맞혔습니다.')+'</div>';
+  el.style.display='block';
+  q('[data-qmain]').style.display='none';
+  q('[data-qcheck]').disabled=true;
+  q('[data-qnext]').disabled=true;
 }
+q('[data-qprev]').addEventListener('click', function(){
+  if(QS.i>0){ QS.i--; qRender(); }
+});
+q('[data-qnext]').addEventListener('click', function(){
+  if(QS.i < QUIZ.length-1){ QS.i++; qRender(); }
+  else qResult();
+});
+q('[data-qcheck]').addEventListener('click', qCheck);
+q('[data-qreset]').addEventListener('click', function(){ qInit(); qRender(); });
 
 /* ------------------------------------------------------------------
    구동
 ------------------------------------------------------------------ */
 var DRAW = {a1:draw1, a2:draw2, a3:draw3, a4:draw4, a5:draw5, quiz:drawQuizFig};
-function draw(k){ if(!CV[k] || !DRAW[k]) return; if(fit(k)) DRAW[k](); }
+var KEYS = ACT.map(function(a){ return a.key; }).concat(['quiz']);
+function draw(k){
+  if(k==='quiz'){
+    var it=QUIZ[QS.i];
+    if(!it || !it.fig) return;
+    if(fit('quiz')) drawQuizFig();
+    return;
+  }
+  if(DRAW[k] && fit(k)) DRAW[k]();
+}
 
 function show(k){
-  var ps=main.querySelectorAll('.panel');
-  for(var i=0;i<ps.length;i++){
-    ps[i].className = 'panel'+(ps[i].dataset.key===k?' on':'');
-  }
+  KEYS.forEach(function(key){
+    var p=panelOf(key);
+    if(p) p.className = 'panel'+(key===k?' on':'');
+  });
   var bs=tabs.querySelectorAll('button');
-  for(var j=0;j<bs.length;j++){ bs[j].setAttribute('aria-selected', bs[j].dataset.key===k?'true':'false'); }
+  for(var i=0;i<bs.length;i++){ bs[i].setAttribute('aria-selected', bs[i].dataset.key===k?'true':'false'); }
   requestAnimationFrame(function(){ draw(k); });
 }
 
@@ -1505,39 +1434,36 @@ ACT.forEach(function(a){
     renderCheck(a.key); draw(a.key);
   });
 });
+qRender();
 
-var _raf=null;
+/* 회전 · 분할 화면 · 주소창 변화에 대응하여 캔버스를 다시 계산 */
+var rafId=null;
 function redrawActive(){
-  var ps=main.querySelectorAll('.panel');
-  for(var i=0;i<ps.length;i++){
-    if(ps[i].classList.contains('on')) draw(ps[i].dataset.key);
-  }
+  if(rafId) cancelAnimationFrame(rafId);
+  rafId = requestAnimationFrame(function(){
+    rafId=null;
+    KEYS.forEach(function(key){
+      var p=panelOf(key);
+      if(p && p.classList.contains('on')) draw(key);
+    });
+  });
 }
-function scheduleRedraw(){
-  if(_raf) cancelAnimationFrame(_raf);
-  _raf = requestAnimationFrame(function(){ _raf=null; redrawActive(); });
-}
-window.addEventListener('resize', scheduleRedraw);
+window.addEventListener('resize', redrawActive);
 window.addEventListener('orientationchange', function(){
-  setTimeout(scheduleRedraw, 250);
-  setTimeout(scheduleRedraw, 700);
+  redrawActive();
+  setTimeout(redrawActive, 260);
 });
-if(window.visualViewport){
-  window.visualViewport.addEventListener('resize', scheduleRedraw);
-}
+if(window.visualViewport){ window.visualViewport.addEventListener('resize', redrawActive); }
 if(window.ResizeObserver){
-  var _ro = new ResizeObserver(scheduleRedraw);
-  ACT.forEach(function(a){ _ro.observe(CV[a.key].el.parentElement); });
-  if(CV.quiz){ _ro.observe(CV.quiz.el.parentElement); }
+  var ro = new ResizeObserver(redrawActive);
+  ro.observe(document.getElementById('main'));
 }
+/* 두 손가락 확대 · 더블탭 확대 방지 */
 document.addEventListener('gesturestart', function(e){ e.preventDefault(); });
 
-qEl('qreset').addEventListener('click', qResetAll);
-renderQuiz();
-
 show('a1');
-ACT.forEach(function(a){ setTimeout(function(){ draw(a.key); }, 60); });
-setTimeout(function(){ draw('a1'); }, 120);
+KEYS.forEach(function(key){ setTimeout(function(){ draw(key); }, 60); });
+setTimeout(function(){ draw('a1'); }, 160);
 
 })();
 </script>
