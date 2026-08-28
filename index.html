@@ -183,7 +183,7 @@ aside .foot button{background:#fff;border:1px solid var(--line);border-radius:6p
 
 <header>
   <h1>점, 직선, 평면의 위치 관계</h1>
-  <div class="prog">발견한 관계 <b id="pnum">0</b> / <span id="ptot">17</span></div>
+  <div class="prog">발견한 관계 <b id="pnum">0</b> / <span id="ptot">14</span></div>
 </header>
 
 <nav id="tabs" role="tablist"></nav>
@@ -214,9 +214,6 @@ var ACT = [
      {id:'cross',name:'한 점에서 만난다',
       desc:'두 직선이 오직 한 점에서 만납니다. 이 점을 교점이라고 합니다.',
       sym:'교점이 1개'},
-     {id:'perp', name:'수직으로 만난다(직교한다)', plus:true, sub:true,
-      desc:'한 점에서 만나는 경우 중에서 두 직선이 이루는 각이 직각인 경우입니다. 이때 두 직선은 직교한다고 합니다.',
-      sym:'기호: l ⊥ m'},
      {id:'same', name:'일치한다',
       desc:'두 직선이 완전히 겹칩니다. 일치하는 두 직선은 한 직선으로 봅니다.',
       sym:'두 직선이 겹친다'},
@@ -246,9 +243,6 @@ var ACT = [
      {id:'meet',name:'한 점에서 만난다',
       desc:'직선 l이 평면 P를 뚫고 지나갑니다. 만나는 점이 하나 생깁니다.',
       sym:'교점이 1개'},
-     {id:'perp',name:'직교한다(수직이다)', plus:true, sub:true,
-      desc:'한 점에서 만나는 경우 중에서 직선 l이 교점 O를 지나는 평면 P 위의 모든 직선과 수직인 경우입니다. 이때 직선 l을 평면 P의 수선, 점 O를 수선의 발이라고 합니다.',
-      sym:'기호: l ⊥ P'},
      {id:'in',  name:'직선이 평면에 포함된다',
       desc:'직선 l 위의 모든 점이 평면 P 위에 있습니다. 이때 직선 l은 평면 P에 포함된다고 합니다.',
       sym:'직선 l이 평면 P 위에 놓인다'},
@@ -267,10 +261,7 @@ var ACT = [
       sym:'두 평면이 겹친다'},
      {id:'para',name:'평행하다',
       desc:'두 평면이 만나지 않습니다.',
-      sym:'기호: P ∥ Q'},
-     {id:'perp',name:'수직이다', plus:true,
-      desc:'두 평면이 만나서 이루는 각이 직각입니다.',
-      sym:'기호: P ⊥ Q'}
+      sym:'기호: P ∥ Q'}
    ]}
 ];
 
@@ -650,7 +641,7 @@ function draw2(){
     var xg=c.w*0.2;
     seg(ctx,{x:xg,y:yl},{x:xg,y:M1.y},'#cbd5e1',1.5,[4,4]);
   }else{
-    id = perp ? 'perp' : 'cross';
+    id = 'cross';
     var t=(yl-M1.y)/(M2.y-M1.y);
     var ix=M1.x+t*(M2.x-M1.x);
     if(ix>-1e5 && ix<1e5){
@@ -687,8 +678,6 @@ function draw2(){
 }
 function pos2(e){ var r=CV.a2.el.getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top}; }
 
-/* 드래그를 시작할 때 화면 좌표를 '원래 좌표'로 옮겨 담는다.
-   손가락 위치는 자석과 무관하게 따로 쌓이므로, 조금 더 끌면 자석이 풀린다. */
 function bake2(){
   S2.r1 = px2(S2.m1);
   S2.r2 = px2(S2.m2);
@@ -698,8 +687,6 @@ function bake2(){
   S2.kPerp = (Math.abs(a-90)<0.5);
 }
 
-/* 원래 좌표 -> 화면 좌표.
-   손잡이를 끌 때는 반대쪽 점을 축으로 삼아 '끄는 점만' 옮기므로 기울기가 바뀐다. */
 function tolOn(L){  return Math.min(Math.max(L*Math.tan(ANG_ON*Math.PI/180), 10), 18); }
 function tolOff(L){ return Math.min(Math.max(L*Math.tan(ANG_OFF*Math.PI/180), 18), 30); }
 function apply2(dragged){
@@ -707,7 +694,6 @@ function apply2(dragged){
   var A={x:S2.r1.x, y:S2.r1.y};
   var B={x:S2.r2.x, y:S2.r2.y};
   if(dragged==='body'){
-    /* 통째로 옮기기 : 기울기는 그대로 두고 직선 l과 겹칠 때만 자석 */
     if(Math.abs(A.y-B.y)<0.5){
       var tolS=(S2.kSame?PX_OFF:PX_ON);
       if(Math.abs(A.y-yl)<=tolS){ var dz=yl-A.y; A.y+=dz; B.y+=dz; S2.kSame=true; }
@@ -716,23 +702,23 @@ function apply2(dragged){
       S2.kSame=false;
     }
   }else{
-    var Q = (dragged==='m1') ? A : B;   /* 끌고 있는 점 */
-    var P = (dragged==='m1') ? B : A;   /* 회전축이 되는 점 */
+    var Q = (dragged==='m1') ? A : B;
+    var P = (dragged==='m1') ? B : A;
     var L = Math.hypot(Q.x-P.x, Q.y-P.y);
-    var offH = Math.abs(Q.y-P.y);       /* 수평(평행)에서 벗어난 양 */
-    var offV = Math.abs(Q.x-P.x);       /* 수직에서 벗어난 양 */
+    var offH = Math.abs(Q.y-P.y);
+    var offV = Math.abs(Q.x-P.x);
     var tolP = (S2.kPara||S2.kSame) ? tolOff(L) : tolOn(L);
     var tolR = S2.kPerp ? tolOff(L) : tolOn(L);
     if(L < 24){
       S2.kPara=false; S2.kPerp=false; S2.kSame=false;
     }else if(offH<=tolP && offH<=offV){
-      Q.y = P.y;                        /* 평행(또는 일치) 자석 : 축과 같은 높이로 */
+      Q.y = P.y;
       S2.kPerp=false;
       var tolS2=(S2.kSame?PX_OFF:PX_ON);
       if(Math.abs(P.y-yl)<=tolS2){ P.y=yl; Q.y=yl; S2.kSame=true; S2.kPara=false; }
       else { S2.kSame=false; S2.kPara=true; }
     }else if(offV<=tolR){
-      Q.x = P.x;                        /* 수직 자석 */
+      Q.x = P.x;
       S2.kPerp=true; S2.kPara=false; S2.kSame=false;
     }else{
       S2.kPara=false; S2.kPerp=false; S2.kSame=false;
@@ -830,8 +816,6 @@ var PRISM = {
      D:[-1.0,-0.6,-0.85],E:[1.0,-0.6,-0.85],F:[0,0.95,-0.85]},
   E:[['A','B'],['B','C'],['C','A'],['D','E'],['E','F'],['F','D'],['A','D'],['B','E'],['C','F']]
 };
-/* 직육면체 두 개를 위아래로 쌓은 모양 : 세로 모서리 AE 와 EI 처럼
-   한 직선 위에 놓인 두 모서리가 생기므로 '일치'를 직접 만들어 볼 수 있다 */
 var TOWER = {
   V:{A:[-0.92,-0.60,-1.00],B:[0.92,-0.60,-1.00],C:[0.92,0.60,-1.00],D:[-0.92,0.60,-1.00],
      E:[-0.92,-0.60,0],    F:[0.92,-0.60,0],    G:[0.92,0.60,0],    H:[-0.92,0.60,0],
@@ -851,7 +835,6 @@ function rel3(e1,e2){
   var d1=sub3(p2,p1), d2=sub3(q2,q1);
   var c=cross3(d1,d2);
   if(norm3(c)<1e-6){
-    /* 방향이 같으면서 같은 직선 위에 있으면 두 직선은 일치한다 */
     return norm3(cross3(d1, sub3(q1,p1)))<1e-6 ? 'same' : 'para';
   }
   return Math.abs(dot3(sub3(q1,p1),c))<1e-6 ? 'meet' : 'skew';
@@ -1006,12 +989,12 @@ function draw4(){
     if(S4.hh===0){ id='in'; note='(직선 l 위의 모든 점이 평면 P 위에 있다)'; }
     else { id='para'; note='(직선 l과 평면 P가 만나지 않는다)'; }
   }else{
-    id = (S4.tilt===90) ? 'perp' : 'meet';
+    id = 'meet';
     if(ix!==null && Math.abs(ix)<=2.2){
       var O=P3([ix,0,0],S4,'a4');
       dot(ctx,O.x,O.y,6.5,'#ef4444');
       tag(ctx,'O',O.x+14,O.y+12,'#ef4444',14);
-      if(id==='perp'){
+      if(S4.tilt===90){
         var e1=P3([0.42,0,0],S4,'a4'), e2=P3([0.42,0,0.42],S4,'a4'), e3=P3([0,0,0.42],S4,'a4');
         seg(ctx,e1,e2,'#ef4444',1.6); seg(ctx,e2,e3,'#ef4444',1.6);
         var g1=P3([0,-0.42,0],S4,'a4'), g2=P3([0,-0.42,0.42],S4,'a4');
@@ -1065,12 +1048,12 @@ function draw5(){
     if(S5.hh===0){ id='same'; note='(두 평면이 완전히 겹쳐 있다)'; }
     else { id='para'; note='(두 평면이 만나지 않는다)'; }
   }else{
-    id = (S5.tilt===90) ? 'perp' : 'meet';
+    id = 'meet';
     if(x0!==null && Math.abs(x0)<=2.0){
       var l1=P3([x0,-1.5,0],S5,'a5'), l2=P3([x0,1.5,0],S5,'a5');
       seg(ctx,l1,l2,'#ef4444',3.5);
       tag(ctx,'교선',(l1.x+l2.x)/2,(l1.y+l2.y)/2-16,'#ef4444',13);
-      note = (id==='perp') ? '(두 평면이 이루는 각이 90도)' : '(두 평면이 만나서 생긴 직선이 교선)';
+      note = '(두 평면이 만나서 생긴 직선이 교선)';
     }else{
       note='(교선이 화면 밖에 있다. 높이를 0에 가깝게 하면 보인다)';
     }
@@ -1129,7 +1112,6 @@ function bindSpace(k, S, drawFn, sliders){
   });
   tool.appendChild(rb);
 }
-
 
 /* ------------------------------------------------------------------
    연습문제 : 문항 데이터
@@ -1244,9 +1226,6 @@ function qInit(){
 qInit();
 q('[data-qtot]').textContent = '/ '+QUIZ.length+'문제';
 
-/* 문항 그림 : 직육면체를 고정 시점으로 그린다
-   정답 확인 전에는 정답에 해당하는 모서리·면을 다른 모서리와 똑같이 그려
-   미리 힌트가 드러나지 않게 하고, 정답을 확인한 뒤에만 붉은색으로 점멸시킨다 */
 var QV = {yaw:-0.62, pitch:0.40};
 var QFIG = {raf:null, t0:0, a:1};
 function qFigStop(){
@@ -1469,25 +1448,25 @@ q('[data-qreset]').addEventListener('click', function(){ qInit(); qRender(); });
    구동
 ------------------------------------------------------------------ */
 var DRAW = {a1:draw1, a2:draw2, a3:draw3, a4:draw4, a5:draw5, quiz:drawQuizFig};
-var KEYS = ACT.map(function(a){ return a.key; }).concat(['quiz']);
-function draw(k){
-  if(k==='quiz'){
-    var it=QUIZ[QS.i];
-    if(!it || !it.fig) return;
-    if(fit('quiz')) drawQuizFig();
-    return;
-  }
-  if(DRAW[k] && fit(k)) DRAW[k]();
-}
+var KEYS = ACT.map(function(a){ return a.key; });
+KEYS.push('quiz');
 
 function show(k){
-  KEYS.forEach(function(key){
-    var p=panelOf(key);
-    if(p) p.className = 'panel'+(key===k?' on':'');
-  });
-  var bs=tabs.querySelectorAll('button');
-  for(var i=0;i<bs.length;i++){ bs[i].setAttribute('aria-selected', bs[i].dataset.key===k?'true':'false'); }
-  requestAnimationFrame(function(){ draw(k); });
+  var ts = tabs.querySelectorAll('button');
+  for(var i=0;i<ts.length;i++){
+    var sel = ts[i].dataset.key===k;
+    ts[i].setAttribute('aria-selected', sel?'true':'false');
+  }
+  var ps = main.querySelectorAll('.panel');
+  for(var j=0;j<ps.length;j++){
+    var on = ps[j].dataset.key===k;
+    ps[j].className = 'panel' + (on?' on':'');
+  }
+  if(k==='quiz'){
+    qRender();
+  }else{
+    if(fit(k)){ DRAW[k](); }
+  }
 }
 
 bind1(); bind2(); bind3(); bind4(); bind5();
@@ -1495,43 +1474,25 @@ bind1(); bind2(); bind3(); bind4(); bind5();
 ACT.forEach(function(a){
   renderCheck(a.key);
   q('[data-reset="'+a.key+'"]').addEventListener('click', function(){
-    var s=STATE[a.key];
-    s.found={}; s.pending=null; s.frozen=false; s.live=false;
-    q('[data-fz="'+a.key+'"]').className='freeze';
-    setEnabled(a.key,true);
-    renderCheck(a.key); draw(a.key);
+    var s = STATE[a.key];
+    s.found = {}; s.pending = null; s.frozen = false;
+    q('[data-fz="'+a.key+'"]').className = 'freeze';
+    setEnabled(a.key, true);
+    renderCheck(a.key);
+    DRAW[a.key]();
   });
 });
-qRender();
 
-/* 회전 · 분할 화면 · 주소창 변화에 대응하여 캔버스를 다시 계산 */
-var rafId=null;
-function redrawActive(){
-  if(rafId) cancelAnimationFrame(rafId);
-  rafId = requestAnimationFrame(function(){
-    rafId=null;
-    KEYS.forEach(function(key){
-      var p=panelOf(key);
-      if(p && p.classList.contains('on')) draw(key);
-    });
-  });
-}
-window.addEventListener('resize', redrawActive);
-window.addEventListener('orientationchange', function(){
-  redrawActive();
-  setTimeout(redrawActive, 260);
+window.addEventListener('resize', function(){
+  var cur = tabs.querySelector('button[aria-selected="true"]');
+  if(cur){
+    var k = cur.dataset.key;
+    if(fit(k)){ DRAW[k](); }
+  }
 });
-if(window.visualViewport){ window.visualViewport.addEventListener('resize', redrawActive); }
-if(window.ResizeObserver){
-  var ro = new ResizeObserver(redrawActive);
-  ro.observe(document.getElementById('main'));
-}
-/* 두 손가락 확대 · 더블탭 확대 방지 */
-document.addEventListener('gesturestart', function(e){ e.preventDefault(); });
 
+/* 초기화 및 첫 시작 */
 show('a1');
-KEYS.forEach(function(key){ setTimeout(function(){ draw(key); }, 60); });
-setTimeout(function(){ draw('a1'); }, 160);
 
 })();
 </script>
